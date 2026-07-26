@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DevOps Path — Full-Stack Developer to Infrastructure Expert</title>
+  <meta name="description" content="A self-paced, interactive curriculum from zero DevOps knowledge to infrastructure expert." />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>" />
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#/">
+    <span class="brand-mark">⚙</span>
+    <span class="brand-text">
+      <strong>DevOps Path</strong>
+      <em>full-stack → infrastructure expert</em>
+    </span>
+  </a>
+
+  <nav class="nav" id="nav">
+    <a href="#/" data-route="dashboard">Dashboard</a>
+    <a href="#/roadmap" data-route="roadmap">Roadmap</a>
+    <a href="#/projects" data-route="projects">Capstones</a>
+    <a href="#/plan" data-route="plan">Plan</a>
+    <a href="#/glossary" data-route="glossary">Glossary</a>
+  </nav>
+
+  <div class="topbar-actions">
+    <button class="icon-btn" id="searchBtn" title="Search (press /)">⌕</button>
+    <button class="icon-btn" id="themeBtn" title="Toggle theme">◐</button>
+    <div class="menu-wrap">
+      <button class="icon-btn" id="dataBtn" title="Progress data">⋯</button>
+      <div class="menu" id="dataMenu" hidden>
+        <button data-action="export">Export progress</button>
+        <button data-action="import">Import progress</button>
+        <button data-action="reset" class="danger">Reset all progress</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="progress-strip"><div class="progress-strip-fill" id="globalStrip"></div></div>
+
+<main id="app" class="app"></main>
+
+<footer class="footer">
+  <span>Built to be run offline. Progress is stored in your browser only.</span>
+  <span id="footerStats"></span>
+</footer>
+
+<div class="overlay" id="searchOverlay" hidden>
+  <div class="search-panel">
+    <input type="text" id="searchInput" placeholder="Search modules, concepts, tools…" autocomplete="off" />
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<input type="file" id="importFile" accept="application/json" hidden />
+
+<script src="data/core.js"></script>
+<script src="data/part-1-foundations.js"></script>
+<script src="data/part-2-infrastructure.js"></script>
+<script src="data/part-3-delivery.js"></script>
+<script src="data/part-4-mastery.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

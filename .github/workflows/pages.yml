@@ -1,0 +1,70 @@
+name: Deploy learning app to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check app syntax
+        run: node --check web/assets/app.js
+
+      - name: Validate curriculum data
+        run: |
+          node -e '
+            global.window = {};
+            require("./web/data/core.js");
+            global.DEVOPS = window.DEVOPS;
+            ["part-1-foundations","part-2-infrastructure","part-3-delivery","part-4-mastery"]
+              .forEach(f => require("./web/data/" + f + ".js"));
+            const D = window.DEVOPS, bad = [];
+            const required = ["id","title","hours","level","demand","why","outcomes",
+              "concepts","checklist","lab","resources","fullstack","quiz"];
+            D.allModules().forEach(m => {
+              required.forEach(k => { if (m[k] === undefined) bad.push(m.id + " missing " + k); });
+              if (!D.levels[m.level]) bad.push(m.id + " invalid level: " + m.level);
+              (m.quiz || []).forEach((q, i) => {
+                if (!q.options || q.options.length < 2) bad.push(m.id + " q" + i + " needs options");
+                if (q.options[q.answer] === undefined) bad.push(m.id + " q" + i + " bad answer index");
+              });
+              (m.resources || []).forEach(r => {
+                if (!/^https?:\/\//.test(r.url)) bad.push(m.id + " bad resource url: " + r.url);
+              });
+            });
+            const ids = D.allModules().map(m => m.id);
+            if (new Set(ids).size !== ids.length) bad.push("duplicate module ids");
+            if (bad.length) { console.error(bad.join("\n")); process.exit(1); }
+            console.log("OK: " + D.stages.length + " stages, " + ids.length + " modules, " + D.totalHours() + " hours");
+          '
+
+  deploy:
+    needs: validate
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - id: deployment
+        uses: actions/deploy-pages@v4

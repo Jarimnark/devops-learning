@@ -1,0 +1,18 @@
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+node_modules/
+
+# exported progress backups — keep these out of git unless you want them versioned
+devops-path-progress*.json
+
+# never commit these
+*.pem
+*.key
+*-key.json
+service-account*.json
+.env
+.env.*
+!.env.example
